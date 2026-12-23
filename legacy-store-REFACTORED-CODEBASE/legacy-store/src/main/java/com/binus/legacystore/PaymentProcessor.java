@@ -2,7 +2,25 @@ package com.binus.legacystore;
 
 public class PaymentProcessor {
 
-    private Logger logger = new Logger("[PAY]");
+    private static final double CARD_LIMIT = 100_000_000;
+    private static final double WALLET_LIMIT = 20_000_000;
+
+    boolean supports(String method) {
+        return switch (method) {
+            case "CASH", "BANK_TRANSFER", "CREDIT_CARD", "E_WALLET" -> true;
+            default -> false;
+        };
+    }
+
+    boolean accepts(String method, double amount) {
+        return switch (method) {
+            case "CREDIT_CARD" -> amount <= CARD_LIMIT;
+            case "E_WALLET" -> amount <= WALLET_LIMIT;
+            default -> supports(method);
+        };
+    }
+
+    private final Logger logger = new Logger("[PAY]");
 
     public boolean processPayment(String paymentType, Customer customer, double amount) {
         boolean success;
@@ -28,7 +46,7 @@ public class PaymentProcessor {
 
     public boolean processCreditCard(Customer customer, double amount) {
         logger.log("Processing CREDIT_CARD payment for " + customer.name + " of Rp " + amount);
-        if (amount > 100000000) {
+        if (!accepts("CREDIT_CARD", amount)) {
             logger.log("Amount exceeds credit card limit");
             return false;
         }
@@ -42,7 +60,7 @@ public class PaymentProcessor {
 
     public boolean handleEWallet(double amount, Customer customer) {
         logger.log("Handling E_WALLET payment of Rp " + amount + " for " + customer.name);
-        if (amount > 20000000) {
+        if (!accepts("E_WALLET", amount)) {
             logger.log("Amount exceeds e-wallet limit");
             return false;
         }

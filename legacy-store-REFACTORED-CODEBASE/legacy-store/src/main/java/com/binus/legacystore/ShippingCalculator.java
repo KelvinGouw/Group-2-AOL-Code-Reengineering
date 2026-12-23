@@ -3,22 +3,21 @@ package com.binus.legacystore;
 public class ShippingCalculator {
 
     public double calculateShipping(String method, double totalWeight) {
-        double cost = 0;
-        if (method.equals("REGULAR")) {
-            cost = totalWeight * 5000;
-            if (cost < 15000) cost = 15000;
-        } else if (method.equals("EXPRESS")) {
-            cost = totalWeight * 10000;
-            if (cost < 25000) cost = 25000;
-        } else if (method.equals("OVERNIGHT")) {
-            cost = totalWeight * 20000;
-            if (cost < 50000) cost = 50000;
-        } else if (method.equals("PICKUP")) {
-            cost = 0;
-        } else {
-            cost = totalWeight * 5000;
-        }
-        return cost;
+        return shippingRate(method, totalWeight, totalWeight * 5000);
+    }
+
+    double checkoutShipping(String method, double weight, String coupon) {
+        return "FREESHIP".equals(coupon) ? 0 : shippingRate(method, weight, 0);
+    }
+
+    private double shippingRate(String method, double weight, double unknownRate) {
+        return switch (method) {
+            case "REGULAR" -> Math.max(15000, weight * 5000);
+            case "EXPRESS" -> Math.max(25000, weight * 10000);
+            case "OVERNIGHT" -> Math.max(50000, weight * 20000);
+            case "PICKUP" -> 0;
+            default -> unknownRate;
+        };
     }
 
     public double calculateShippingForOrder(Order order, java.util.List<Product> productCatalog) {

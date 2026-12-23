@@ -61,4 +61,12 @@ public class DiscountCalculator {
             || couponCode.equals("FREESHIP") || couponCode.equals("NEWUSER")
             || couponCode.equals("VIPONLY") || couponCode.equals("CORPORATE5");
     }
+
+    // VIPONLY and CORPORATE5 were never accepted by the checkout flow.
+    double checkoutDiscount(Customer customer, double subtotal, String coupon) {
+        if ("VIPONLY".equals(coupon) || "CORPORATE5".equals(coupon)) {
+            return calculateCustomerDiscount(customer, subtotal);
+        }
+        return calculateTotalDiscount(customer, subtotal, coupon);
+    }
 }
