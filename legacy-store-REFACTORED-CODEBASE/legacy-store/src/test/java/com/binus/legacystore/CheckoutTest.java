@@ -89,4 +89,10 @@ class CheckoutTest {
         assertEquals(0, order.shipping);
         assertEquals(10_000, new ShippingCalculator().calculateShipping("OTHER", 2));
     }
+
+    @Test
+    void unknownPaymentDoesNotConsumeStock() {
+        assertNull(buy("UNKNOWN", "PICKUP", null));
+        assertEquals(3, book.stockQuantity);
+    }
 }

@@ -53,13 +53,9 @@ public class OrderManager {
         }
 
         calculateTotals(order, customer, weight);
-        if (!payments.supports(paymentType)) {
-            logger.log("Unknown payment type: " + paymentType);
-            return null;
-        }
         if (!payments.accepts(paymentType, order.total)) {
             restoreItems(order);
-            logger.log("Payment failed for order");
+            logger.log(payments.supports(paymentType) ? "Payment failed for order" : "Unknown payment type: " + paymentType);
             return null;
         }
         completeOrder(order, customer);
