@@ -1,6 +1,6 @@
 package com.binus.legacystore;
 
-public class Logger extends BaseNotifier {
+public class Logger {
 
     public static final int LEVEL_DEBUG = 0;
     public static final int LEVEL_INFO = 1;
@@ -37,14 +37,5 @@ public class Logger extends BaseNotifier {
         logWithLevel(LEVEL_ERROR, message);
     }
 
-    @Override
-    public void notifyRecipient(String recipient, String content) {
-        log("Would have notified " + recipient + " with: " + content);
-    }
 
-    @Override
-    public boolean sendThroughChannel(String channel, String message) {
-        log(message);
-        return true;
-    }
 }
