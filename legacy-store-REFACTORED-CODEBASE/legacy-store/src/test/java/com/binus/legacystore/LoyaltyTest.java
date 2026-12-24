@@ -104,4 +104,14 @@ class LoyaltyTest {
         assertEquals(177_600, order.total);
         assertEquals(50, member.getLoyaltyPoints());
     }
+
+    @Test
+    void invoiceShowsOnlyThisOrdersPoints() {
+        buy(4);
+        Order second = redeem(100, null);
+        buy(1);
+        String text = new Invoice().generateInvoice(second, member);
+        assertTrue(text.contains("Points earned: 30"));
+        assertTrue(text.contains("Points redeemed: 100"));
+    }
 }
