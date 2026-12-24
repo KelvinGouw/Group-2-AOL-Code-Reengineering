@@ -30,8 +30,8 @@ public class Invoice {
         sb.append(String.format("%-49s %12.2f\n", "TOTAL (IDR):", order.total));
         sb.append("====================================================\n");
 
-        sb.append("Points earned: ").append(order.pointsEarned).append("\n");
-        sb.append("Points redeemed: ").append(order.pointsRedeemed).append("\n");
+        sb.append("Points earned: ").append(order.getPointsEarned()).append("\n");
+        sb.append("Points redeemed: ").append(order.getPointsRedeemed()).append("\n");
         sb.append("Payment Method: ").append(order.paymentType).append("\n");
         sb.append("Shipping Method: ").append(order.shippingMethod).append("\n");
         sb.append("Status: ").append(order.status).append("\n");

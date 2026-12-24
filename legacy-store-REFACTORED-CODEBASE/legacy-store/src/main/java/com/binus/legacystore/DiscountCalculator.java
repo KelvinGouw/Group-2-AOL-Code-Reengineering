@@ -48,7 +48,7 @@ public class DiscountCalculator {
 
     double checkoutDiscount(Customer customer, Order order) {
         return checkoutDiscount(customer, order.subtotal, order.couponCode)
-                + PointsAccount.discountFor(order.pointsRedeemed);
+                + PointsAccount.discountFor(order.getPointsRedeemed());
     }
 
     // VIPONLY and CORPORATE5 were never accepted by the checkout flow.

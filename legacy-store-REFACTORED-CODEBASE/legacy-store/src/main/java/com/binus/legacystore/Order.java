@@ -12,8 +12,8 @@ public class Order {
 
     private final List<OrderItem> items = new ArrayList<>();
 
-    int pointsEarned;
-    int pointsRedeemed;
+    private int pointsEarned;
+    private int pointsRedeemed;
     public double subtotal;
     public double discount;
     public double shipping;
@@ -49,5 +49,21 @@ public class Order {
     void addItem(OrderItem item) {
         items.add(item);
         subtotal += item.subtotal;
+    }
+
+    void redeemPoints(int points) {
+        pointsRedeemed = points;
+    }
+
+    void recordEarnings(int points) {
+        pointsEarned = points;
+    }
+
+    public int getPointsEarned() {
+        return pointsEarned;
+    }
+
+    public int getPointsRedeemed() {
+        return pointsRedeemed;
     }
 }

@@ -55,7 +55,7 @@ public class OrderManager {
             restoreItems(order);
             return null;
         }
-        order.pointsRedeemed = points;
+        order.redeemPoints(points);
         calculateTotals(order, customer, weight);
         if (!payments.accepts(order.paymentType, order.total)) {
             restoreItems(order);
