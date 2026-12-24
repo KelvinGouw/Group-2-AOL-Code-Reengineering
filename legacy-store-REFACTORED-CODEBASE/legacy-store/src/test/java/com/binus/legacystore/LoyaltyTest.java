@@ -62,4 +62,36 @@ class LoyaltyTest {
         buy(1);
         assertEquals(30, member.getLoyaltyPoints());
     }
+
+    private Order redeem(int points, String coupon) {
+        return store.createOrder(new OrderRequest(1, Map.of(1, 1), "CASH", "PICKUP",
+                coupon, false, null, points));
+    }
+
+    @Test
+    void redeemsOnlyAfterSuccessfulPayment() {
+        buy(4);
+        assertNull(redeem(200, null));
+        assertNull(redeem(-100, null));
+        assertNull(store.createOrder(new OrderRequest(1, Map.of(1, 97), "CASH", "PICKUP",
+                null, false, null, 100)));
+        store.addProduct(new Product(2, "TV", 30_000_000, 1));
+        assertNull(store.createOrder(new OrderRequest(1, Map.of(2, 1), "E_WALLET", "PICKUP",
+                null, false, null, 100)));
+        assertEquals(120, member.getLoyaltyPoints());
+        assertEquals(96, store.findProduct(1).getStockQuantity());
+        assertNotNull(redeem(100, null));
+        assertEquals(50, member.getLoyaltyPoints());
+    }
+
+    @Test
+    void capsRedemptionAtHalfTheSubtotalRoundedDownToHundreds() {
+        buy(50);
+        assertNull(redeem(1100, null));
+        store.addProduct(new Product(2, "Bag", 219_999, 1));
+        assertNull(store.createOrder(new OrderRequest(1, Map.of(2, 1), "CASH", "PICKUP",
+                null, false, null, 1001)));
+        assertNotNull(redeem(1000, null));
+        assertEquals(530, member.getLoyaltyPoints());
+    }
 }
