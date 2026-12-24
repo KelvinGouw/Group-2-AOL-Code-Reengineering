@@ -76,4 +76,8 @@ public class Customer {
     public int getLoyaltyPoints() {
         return points.balance();
     }
+
+    boolean canRedeem(int requested, double subtotal) {
+        return points.canRedeem(requested, subtotal);
+    }
 }

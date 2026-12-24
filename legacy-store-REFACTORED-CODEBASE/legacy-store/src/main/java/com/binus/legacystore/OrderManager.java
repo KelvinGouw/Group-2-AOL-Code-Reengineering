@@ -51,7 +51,7 @@ public class OrderManager {
         }
 
         int points = request.pointsToRedeem();
-        if (points < 0 || points > customer.getLoyaltyPoints() || points > Math.floor(order.subtotal / 20000) * 100) {
+        if (!customer.canRedeem(points, order.subtotal)) {
             restoreItems(order);
             return null;
         }
