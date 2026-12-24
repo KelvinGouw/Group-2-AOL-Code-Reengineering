@@ -29,6 +29,8 @@ final class PointsAccount {
     }
 
     boolean canRedeem(int requested, double subtotal) {
+        // Cancelling a purchase after its points were spent may leave a deficit.
+        if (requested == 0) return true;
         double limit = Math.floor(subtotal * MAX_SHARE / BLOCK_VALUE) * REDEMPTION_BLOCK;
         return requested >= 0 && requested <= balance && requested <= limit;
     }

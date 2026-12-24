@@ -148,4 +148,15 @@ class LoyaltyTest {
         assertTrue(report.contains("New - Balance: 0 - Lifetime earned: 0 - Lifetime redeemed: 0"));
         assertFalse(report.contains("Inactive"));
     }
+
+    @Test
+    void canEarnAgainWhenReversalExceedsRemainingBalance() {
+        Order first = buy(4);
+        redeem(100, null);
+        assertTrue(store.cancelOrder(first.orderId));
+        assertEquals(-70, member.getLoyaltyPoints());
+        assertNull(redeem(1, null));
+        assertNotNull(buy(4));
+        assertEquals(50, member.getLoyaltyPoints());
+    }
 }
