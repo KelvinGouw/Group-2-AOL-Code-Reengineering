@@ -32,4 +32,8 @@ final class PointsAccount {
     static double discountFor(int points) {
         return (double) points * BLOCK_VALUE / REDEMPTION_BLOCK;
     }
+
+    void reverse(Order order) {
+        balance += order.getPointsRedeemed() - order.getPointsEarned();
+    }
 }

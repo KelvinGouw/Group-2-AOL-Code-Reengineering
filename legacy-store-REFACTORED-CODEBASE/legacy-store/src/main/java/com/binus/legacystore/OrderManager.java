@@ -153,7 +153,7 @@ public class OrderManager {
             logger.log("Order not found: " + orderId);
             return false;
         }
-        if (order.status.equals("SHIPPED") || order.status.equals("DELIVERED")) {
+        if (order.status.equals("CANCELLED") || order.status.equals("SHIPPED") || order.status.equals("DELIVERED")) {
             logger.log("Cannot cancel order in status: " + order.status);
             return false;
         }

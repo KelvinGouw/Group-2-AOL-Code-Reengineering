@@ -70,6 +70,7 @@ public class Customer {
     }
 
     void reverseOrder(Order order) {
+        points.reverse(order);
         totalSpent -= order.total;
     }
 
