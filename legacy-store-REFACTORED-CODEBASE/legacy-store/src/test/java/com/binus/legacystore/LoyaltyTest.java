@@ -114,4 +114,22 @@ class LoyaltyTest {
         assertTrue(text.contains("Points earned: 30"));
         assertTrue(text.contains("Points redeemed: 100"));
     }
+
+    @Test
+    void reversesStoredAmountsExactlyOnceEvenAfterPromoEnds() {
+        buy(4);
+        Order second;
+        try {
+            OrderManager.setDoublePoints(true);
+            second = redeem(100, null);
+        } finally {
+            OrderManager.setDoublePoints(false);
+        }
+        assertEquals(80, member.getLoyaltyPoints());
+        assertTrue(store.cancelOrder(second.orderId));
+        assertEquals(120, member.getLoyaltyPoints());
+        assertFalse(store.cancelOrder(second.orderId));
+        assertEquals(120, member.getLoyaltyPoints());
+        assertEquals(96, store.findProduct(1).getStockQuantity());
+    }
 }
