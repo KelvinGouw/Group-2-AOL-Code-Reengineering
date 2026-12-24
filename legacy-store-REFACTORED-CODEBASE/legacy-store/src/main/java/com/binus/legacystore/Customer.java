@@ -81,4 +81,12 @@ public class Customer {
     boolean canRedeem(int requested, double subtotal) {
         return points.canRedeem(requested, subtotal);
     }
+
+    public long getLifetimeEarned() {
+        return points.lifetimeEarned();
+    }
+
+    public long getLifetimeRedeemed() {
+        return points.lifetimeRedeemed();
+    }
 }

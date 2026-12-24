@@ -12,6 +12,8 @@ final class PointsAccount {
     }
 
     private int balance;
+    private long lifetimeEarned;
+    private long lifetimeRedeemed;
 
     int balance() {
         return balance;
@@ -21,6 +23,8 @@ final class PointsAccount {
         balance -= redeemed;
         int earned = (int) Math.floor(subtotal * policy.earningRate() * (doublePoints ? 2 : 1) / EARNING_UNIT);
         balance += earned;
+        lifetimeEarned += earned;
+        lifetimeRedeemed += redeemed;
         return earned;
     }
 
@@ -34,6 +38,15 @@ final class PointsAccount {
     }
 
     void reverse(Order order) {
+        // Lifetime counters describe all completed payments, including later cancellations.
         balance += order.getPointsRedeemed() - order.getPointsEarned();
+    }
+
+    long lifetimeEarned() {
+        return lifetimeEarned;
+    }
+
+    long lifetimeRedeemed() {
+        return lifetimeRedeemed;
     }
 }
