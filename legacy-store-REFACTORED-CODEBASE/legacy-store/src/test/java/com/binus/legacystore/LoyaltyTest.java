@@ -26,4 +26,22 @@ class LoyaltyTest {
         assertEquals(0, member.getLoyaltyPoints());
         assertEquals(0, new Customer().getLoyaltyPoints());
     }
+
+    @ParameterizedTest
+    @CsvSource({"1,12", "2,18", "3,25", "4,15"})
+    void awardsWholePointsFromSubtotalBeforeTaxShippingAndDiscounts(int type, int expected) {
+        Customer customer = new Customer(2, "Ben", "b@test", type);
+        store.addCustomer(customer);
+        store.addProduct(new Product(2, "Pen", 125_000, 2));
+        store.createOrder(2, Map.of(2, 1), "CASH", "EXPRESS", "DISKON20", false, null);
+        assertEquals(expected, customer.getLoyaltyPoints());
+    }
+
+    @Test
+    void onlyPaidOrdersEarnPoints() {
+        buy(4);
+        assertEquals(120, member.getLoyaltyPoints());
+        assertNull(store.createOrder(new OrderRequest(1, Map.of(1, 1), "INVALID", "PICKUP")));
+        assertEquals(120, member.getLoyaltyPoints());
+    }
 }
