@@ -1,6 +1,7 @@
 package com.binus.legacystore;
 
 final class PointsAccount {
+    static boolean doublePoints;
     private int balance;
 
     int balance() {
@@ -8,6 +9,6 @@ final class PointsAccount {
     }
 
     void earn(CustomerPolicy policy, double subtotal) {
-        balance += (int) Math.floor(subtotal * policy.earningRate() / 10_000);
+        balance += (int) Math.floor(subtotal * policy.earningRate() * (doublePoints ? 2 : 1) / 10_000);
     }
 }
