@@ -27,6 +27,12 @@ public class OrderManager {
                              boolean isGift,
                              String giftMessage) {
 
+        return createOrder(new OrderRequest(customerId, productQuantities, paymentType,
+                shippingMethod, couponCode, isGift, giftMessage));
+    }
+
+    public Order createOrder(OrderRequest request) {
+        int customerId = request.customerId();
         Customer customer = findCustomer(customerId);
         if (customer == null) {
             logger.log("ERROR: Customer not found: " + customerId);
@@ -37,28 +43,32 @@ public class OrderManager {
             return null;
         }
 
-        Order order = new Order();
-        order.orderId = nextOrderId++;
-        order.customerId = customerId;
-        order.paymentType = paymentType;
-        order.shippingMethod = shippingMethod;
-        order.couponCode = couponCode;
-        order.isGift = isGift;
-        order.giftMessage = giftMessage;
-
-        double weight = reserveItems(order, productQuantities);
+        Order order = newOrder(request);
+        double weight = reserveItems(order, request.products());
         if (order.getItems().isEmpty()) {
             logger.log("ERROR: No valid items in order");
             return null;
         }
 
         calculateTotals(order, customer, weight);
-        if (!payments.accepts(paymentType, order.total)) {
+        if (!payments.accepts(order.paymentType, order.total)) {
             restoreItems(order);
-            logger.log(payments.supports(paymentType) ? "Payment failed for order" : "Unknown payment type: " + paymentType);
+            logger.log(payments.supports(order.paymentType) ? "Payment failed for order" : "Unknown payment type: " + order.paymentType);
             return null;
         }
         completeOrder(order, customer);
+        return order;
+    }
+
+    private Order newOrder(OrderRequest request) {
+        Order order = new Order();
+        order.orderId = nextOrderId++;
+        order.customerId = request.customerId();
+        order.paymentType = request.paymentType();
+        order.shippingMethod = request.shippingMethod();
+        order.couponCode = request.couponCode();
+        order.isGift = request.gift();
+        order.giftMessage = request.giftMessage();
         return order;
     }
 
