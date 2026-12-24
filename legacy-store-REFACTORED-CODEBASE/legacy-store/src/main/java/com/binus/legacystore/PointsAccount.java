@@ -26,4 +26,8 @@ final class PointsAccount {
         double limit = Math.floor(subtotal * MAX_SHARE / BLOCK_VALUE) * REDEMPTION_BLOCK;
         return requested >= 0 && requested <= balance && requested <= limit;
     }
+
+    static double discountFor(int points) {
+        return (double) points * BLOCK_VALUE / REDEMPTION_BLOCK;
+    }
 }

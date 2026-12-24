@@ -106,7 +106,7 @@ public class OrderManager {
     }
 
     private void calculateTotals(Order order, Customer customer, double weight) {
-        order.discount = discounts.checkoutDiscount(customer, order.subtotal, order.couponCode);
+        order.discount = discounts.checkoutDiscount(customer, order);
         order.shipping = shipping.checkoutShipping(order.shippingMethod, weight, order.couponCode);
         double taxable = order.subtotal - order.discount;
         order.tax = taxable * SystemConstants.TAX_RATE;
