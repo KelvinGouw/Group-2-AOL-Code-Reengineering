@@ -18,41 +18,8 @@ public class Invoice {
         sb.append("Invoice #: INV-").append(order.orderId).append("\n");
         sb.append("Date: ").append(order.orderDate).append("\n");
         sb.append("\n");
-        sb.append("Bill To:\n");
-        sb.append("  ").append(customer.name).append("\n");
-        sb.append("  ").append(customer.email).append("\n");
-        sb.append("  ").append(customer.phoneNumber).append("\n");
-        sb.append("\n");
-        sb.append("Shipping Address:\n");
-        sb.append("  ").append(customer.street).append("\n");
-        sb.append("  ").append(customer.city).append(", ").append(customer.postalCode).append("\n");
-        sb.append("  ").append(customer.country).append("\n");
-        sb.append("----------------------------------------------------\n");
-
-        if (customer.policy() == CustomerPolicy.VIP) {
-            sb.append(">>> VIP CUSTOMER <<<\n");
-        } else if (customer.policy() == CustomerPolicy.MEMBER) {
-            sb.append(">>> MEMBER <<<\n");
-        } else if (customer.policy() == CustomerPolicy.CORPORATE) {
-            sb.append(">>> CORPORATE CUSTOMER <<<\n");
-            if (customer.taxId != null) {
-                sb.append("Tax ID: ").append(customer.taxId).append("\n");
-            }
-        }
-
-        sb.append("\n");
-        sb.append(String.format("%-30s %5s %12s %12s\n", "Item", "Qty", "Unit Price", "Subtotal"));
-        sb.append("----------------------------------------------------\n");
-        for (OrderItem item : order.getItems()) {
-            String name = item.productName;
-            if (name.length() > 28) {
-                name = name.substring(0, 28);
-            }
-            sb.append(String.format("%-30s %5d %12.2f %12.2f\n",
-                name, item.quantity, item.unitPrice, item.subtotal));
-        }
-        sb.append("----------------------------------------------------\n");
-
+        appendCustomer(sb, customer);
+        appendItems(sb, order);
         sb.append(String.format("%-49s %12.2f\n", "Subtotal:", order.subtotal));
         if (order.discount > 0) {
             sb.append(String.format("%-49s %12.2f\n", "Discount:", -order.discount));
@@ -103,5 +70,43 @@ public class Invoice {
         sb.append("====================================================\n");
         sb.append("Thank you!\n");
         return sb.toString();
+    }
+
+    private void appendCustomer(StringBuilder sb, Customer customer) {
+        sb.append("Bill To:\n");
+        sb.append("  ").append(customer.name).append("\n");
+        sb.append("  ").append(customer.email).append("\n");
+        sb.append("  ").append(customer.phoneNumber).append("\n");
+        sb.append("\n");
+        sb.append("Shipping Address:\n");
+        sb.append(customer.getAddress().shippingLines());
+        sb.append("----------------------------------------------------\n");
+
+        if (customer.policy() == CustomerPolicy.VIP) {
+            sb.append(">>> VIP CUSTOMER <<<\n");
+        } else if (customer.policy() == CustomerPolicy.MEMBER) {
+            sb.append(">>> MEMBER <<<\n");
+        } else if (customer.policy() == CustomerPolicy.CORPORATE) {
+            sb.append(">>> CORPORATE CUSTOMER <<<\n");
+            if (customer.taxId != null) {
+                sb.append("Tax ID: ").append(customer.taxId).append("\n");
+            }
+        }
+
+        sb.append("\n");
+    }
+
+    private void appendItems(StringBuilder sb, Order order) {
+        sb.append(String.format("%-30s %5s %12s %12s\n", "Item", "Qty", "Unit Price", "Subtotal"));
+        sb.append("----------------------------------------------------\n");
+        for (OrderItem item : order.getItems()) {
+            String name = item.productName;
+            if (name.length() > 28) {
+                name = name.substring(0, 28);
+            }
+            sb.append(String.format("%-30s %5d %12.2f %12.2f\n",
+                name, item.quantity, item.unitPrice, item.subtotal));
+        }
+        sb.append("----------------------------------------------------\n");
     }
 }

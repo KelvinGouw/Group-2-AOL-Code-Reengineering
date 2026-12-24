@@ -10,10 +10,15 @@ public class Customer {
     public String email;
     public String phoneNumber;
 
-    public String street;
-    public String city;
-    public String postalCode;
-    public String country;
+    private Address address = new Address(null, null, null, null);
+
+    public Address getAddress() {
+        return address;
+    }
+
+    public void setAddress(Address address) {
+        this.address = address;
+    }
 
     private CustomerPolicy policy = CustomerPolicy.UNKNOWN;
 
