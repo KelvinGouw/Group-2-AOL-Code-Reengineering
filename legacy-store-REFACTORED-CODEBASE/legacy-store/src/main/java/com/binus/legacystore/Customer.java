@@ -70,4 +70,10 @@ public class Customer {
     void reverseOrder(Order order) {
         totalSpent -= order.total;
     }
+
+    private int loyaltyPoints;
+
+    public int getLoyaltyPoints() {
+        return loyaltyPoints;
+    }
 }
