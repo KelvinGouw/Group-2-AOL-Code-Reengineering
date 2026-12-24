@@ -132,4 +132,20 @@ class LoyaltyTest {
         assertEquals(120, member.getLoyaltyPoints());
         assertEquals(96, store.findProduct(1).getStockQuantity());
     }
+
+    @Test
+    void reportIncludesActiveCustomersAndGrossLifetimeActivity() {
+        buy(4);
+        Order second = redeem(100, null);
+        store.cancelOrder(second.orderId);
+        Customer inactive = new Customer(2, "Inactive", "b@test", 3);
+        inactive.isActive = false;
+        store.addCustomer(inactive);
+        store.addCustomer(new Customer(3, "New", "c@test", 1));
+        String report = new ReportGenerator().generateLoyaltyReport(store.getAllCustomers());
+        assertTrue(report.contains("LOYALTY REPORT"));
+        assertTrue(report.contains("Ana - Balance: 120 - Lifetime earned: 150 - Lifetime redeemed: 100"));
+        assertTrue(report.contains("New - Balance: 0 - Lifetime earned: 0 - Lifetime redeemed: 0"));
+        assertFalse(report.contains("Inactive"));
+    }
 }
