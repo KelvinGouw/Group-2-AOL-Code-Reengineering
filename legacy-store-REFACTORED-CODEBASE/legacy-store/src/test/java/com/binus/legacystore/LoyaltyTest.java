@@ -44,4 +44,22 @@ class LoyaltyTest {
         assertNull(store.createOrder(new OrderRequest(1, Map.of(1, 1), "INVALID", "PICKUP")));
         assertEquals(120, member.getLoyaltyPoints());
     }
+
+    @ParameterizedTest
+    @CsvSource({"1,25", "2,37", "3,50", "4,30"})
+    void globalPromoDoublesRateBeforeRounding(int type, int expected) {
+        OrderManager anotherStore = new OrderManager();
+        Customer customer = new Customer(2, "Ben", "b@test", type);
+        anotherStore.addCustomer(customer);
+        anotherStore.addProduct(new Product(2, "Pen", 125_000, 2));
+        try {
+            OrderManager.setDoublePoints(true);
+            anotherStore.createOrder(new OrderRequest(2, Map.of(2, 1), "CASH", "PICKUP"));
+            assertEquals(expected, customer.getLoyaltyPoints());
+        } finally {
+            OrderManager.setDoublePoints(false);
+        }
+        buy(1);
+        assertEquals(30, member.getLoyaltyPoints());
+    }
 }
