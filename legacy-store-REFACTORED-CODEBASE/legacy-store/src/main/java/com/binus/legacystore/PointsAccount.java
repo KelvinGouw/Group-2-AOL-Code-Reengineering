@@ -17,9 +17,11 @@ final class PointsAccount {
         return balance;
     }
 
-    void earn(CustomerPolicy policy, double subtotal, int redeemed) {
+    int earn(CustomerPolicy policy, double subtotal, int redeemed) {
         balance -= redeemed;
-        balance += (int) Math.floor(subtotal * policy.earningRate() * (doublePoints ? 2 : 1) / EARNING_UNIT);
+        int earned = (int) Math.floor(subtotal * policy.earningRate() * (doublePoints ? 2 : 1) / EARNING_UNIT);
+        balance += earned;
+        return earned;
     }
 
     boolean canRedeem(int requested, double subtotal) {

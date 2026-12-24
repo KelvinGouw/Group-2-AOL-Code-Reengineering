@@ -64,7 +64,7 @@ public class Customer {
     }
 
     void recordOrder(Order order) {
-        points.earn(policy, order.subtotal, order.pointsRedeemed);
+        order.pointsEarned = points.earn(policy, order.subtotal, order.pointsRedeemed);
         totalSpent += order.total;
         orderHistory.add(order.orderId);
     }
