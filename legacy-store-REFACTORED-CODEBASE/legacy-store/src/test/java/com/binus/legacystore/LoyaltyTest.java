@@ -94,4 +94,14 @@ class LoyaltyTest {
         assertNotNull(redeem(1000, null));
         assertEquals(530, member.getLoyaltyPoints());
     }
+
+    @Test
+    void stacksCouponMembershipAndRedemptionBeforeTax() {
+        buy(4);
+        Order order = redeem(100, "DISKON10");
+        assertEquals(40_000, order.discount);
+        assertEquals(17_600, order.tax);
+        assertEquals(177_600, order.total);
+        assertEquals(50, member.getLoyaltyPoints());
+    }
 }
