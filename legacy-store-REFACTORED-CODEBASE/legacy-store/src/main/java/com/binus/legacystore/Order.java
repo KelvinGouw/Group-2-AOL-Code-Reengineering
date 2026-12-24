@@ -66,4 +66,11 @@ public class Order {
     public int getPointsRedeemed() {
         return pointsRedeemed;
     }
+
+    boolean canCancel() {
+        return switch (status) {
+            case "CANCELLED", "SHIPPED", "DELIVERED" -> false;
+            default -> true;
+        };
+    }
 }
