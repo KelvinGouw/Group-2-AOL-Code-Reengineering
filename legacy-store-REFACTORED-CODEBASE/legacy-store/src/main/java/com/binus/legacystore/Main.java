@@ -6,6 +6,7 @@ import java.util.Map;
 public class Main {
 
     public static void main(String[] args) {
+        runLoyaltyDemo();
         OrderManager manager = new OrderManager();
 
         Customer alice = new Customer(1, "Alice Wijaya", "alice@example.com", 2);
@@ -80,5 +81,34 @@ public class Main {
         System.out.println(rg.generateSalesReport(manager.getAllOrders(), manager.getAllCustomers()));
         System.out.println(rg.generateCustomerReport(manager.getAllCustomers(), manager.getAllOrders()));
         System.out.println(rg.generateInventoryReport(manager.getAllProducts()));
+    }
+
+    private static void runLoyaltyDemo() {
+        OrderManager store = new OrderManager();
+        Customer member = new Customer(1, "Ana", "ana@example.com", SystemConstants.CUSTOMER_MEMBER);
+        member.phoneNumber = "0812-3456-7890";
+        member.setAddress(new Address("Jl. Sudirman No. 1", "Jakarta", "10220", "Indonesia"));
+        store.addCustomer(member);
+        store.addProduct(new Product(1, "Book", 200_000, SystemConstants.CATEGORY_BOOKS));
+
+        System.out.println("\n--- MEMBER LOYALTY DEMO ---");
+        store.createOrder(new OrderRequest(1, Map.of(1, 4), "CASH", "PICKUP"));
+        System.out.println("After purchase: " + member.getLoyaltyPoints());
+
+        Order second = store.createOrder(new OrderRequest(1, Map.of(1, 1), "CASH", "PICKUP",
+                null, false, null, 100));
+        System.out.println(new Invoice().generateInvoice(second, member));
+        System.out.println("After redemption: " + member.getLoyaltyPoints());
+        store.cancelOrder(second.orderId);
+        System.out.println("After cancellation: " + member.getLoyaltyPoints());
+
+        try {
+            OrderManager.setDoublePoints(true);
+            store.createOrder(new OrderRequest(1, Map.of(1, 1), "CASH", "PICKUP"));
+            System.out.println("After double points: " + member.getLoyaltyPoints());
+        } finally {
+            OrderManager.setDoublePoints(false);
+        }
+        System.out.println(new ReportGenerator().generateLoyaltyReport(store.getAllCustomers()));
     }
 }
