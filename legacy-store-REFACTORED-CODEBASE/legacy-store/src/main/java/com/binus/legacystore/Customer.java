@@ -22,6 +22,7 @@ public class Customer {
 
     private CustomerPolicy policy = CustomerPolicy.UNKNOWN;
 
+    private final PointsAccount points = new PointsAccount();
     private double totalSpent;
     public int yearJoined;
     public boolean isActive;
@@ -71,9 +72,7 @@ public class Customer {
         totalSpent -= order.total;
     }
 
-    private int loyaltyPoints;
-
     public int getLoyaltyPoints() {
-        return loyaltyPoints;
+        return points.balance();
     }
 }
