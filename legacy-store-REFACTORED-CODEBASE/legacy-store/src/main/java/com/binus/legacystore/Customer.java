@@ -15,7 +15,7 @@ public class Customer {
     public String postalCode;
     public String country;
 
-    public int customerType;
+    private CustomerPolicy policy = CustomerPolicy.UNKNOWN;
 
     private double totalSpent;
     public int yearJoined;
@@ -36,17 +36,17 @@ public class Customer {
         this.id = id;
         this.name = name;
         this.email = email;
-        this.customerType = customerType;
+        this.policy = CustomerPolicy.fromCode(customerType);
         this.isActive = true;
         this.yearJoined = 2024;
     }
 
+    public CustomerPolicy policy() {
+        return policy;
+    }
+
     public String getCustomerTypeLabel() {
-        if (customerType == 1) return "REGULAR";
-        if (customerType == 2) return "MEMBER";
-        if (customerType == 3) return "VIP";
-        if (customerType == 4) return "CORPORATE";
-        return "UNKNOWN";
+        return policy.name();
     }
 
     public double getTotalSpent() {
