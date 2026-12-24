@@ -205,6 +205,6 @@ public class OrderManager {
     }
 
     public static void setDoublePoints(boolean active) {
-        PointsAccount.doublePoints = active;
+        PointsAccount.setDoublePoints(active);
     }
 }
