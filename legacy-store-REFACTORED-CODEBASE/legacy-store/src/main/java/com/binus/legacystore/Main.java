@@ -95,8 +95,7 @@ public class Main {
         store.createOrder(new OrderRequest(1, Map.of(1, 4), "CASH", "PICKUP"));
         System.out.println("After purchase: " + member.getLoyaltyPoints());
 
-        Order second = store.createOrder(new OrderRequest(1, Map.of(1, 1), "CASH", "PICKUP",
-                null, false, null, 100));
+        Order second = store.createOrder(new OrderRequest(1, Map.of(1, 1), "CASH", "PICKUP").withRedemption(100));
         System.out.println(new Invoice().generateInvoice(second, member));
         System.out.println("After redemption: " + member.getLoyaltyPoints());
         store.cancelOrder(second.orderId);

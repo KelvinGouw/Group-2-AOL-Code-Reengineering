@@ -73,11 +73,9 @@ class LoyaltyTest {
         buy(4);
         assertNull(redeem(200, null));
         assertNull(redeem(-100, null));
-        assertNull(store.createOrder(new OrderRequest(1, Map.of(1, 97), "CASH", "PICKUP",
-                null, false, null, 100)));
+        assertNull(store.createOrder(new OrderRequest(1, Map.of(1, 97), "CASH", "PICKUP").withRedemption(100)));
         store.addProduct(new Product(2, "TV", 30_000_000, 1));
-        assertNull(store.createOrder(new OrderRequest(1, Map.of(2, 1), "E_WALLET", "PICKUP",
-                null, false, null, 100)));
+        assertNull(store.createOrder(new OrderRequest(1, Map.of(2, 1), "E_WALLET", "PICKUP").withRedemption(100)));
         assertEquals(120, member.getLoyaltyPoints());
         assertEquals(96, store.findProduct(1).getStockQuantity());
         assertNotNull(redeem(100, null));
@@ -89,8 +87,7 @@ class LoyaltyTest {
         buy(50);
         assertNull(redeem(1100, null));
         store.addProduct(new Product(2, "Bag", 219_999, 1));
-        assertNull(store.createOrder(new OrderRequest(1, Map.of(2, 1), "CASH", "PICKUP",
-                null, false, null, 1001)));
+        assertNull(store.createOrder(new OrderRequest(1, Map.of(2, 1), "CASH", "PICKUP").withRedemption(1001)));
         assertNotNull(redeem(1000, null));
         assertEquals(530, member.getLoyaltyPoints());
     }
