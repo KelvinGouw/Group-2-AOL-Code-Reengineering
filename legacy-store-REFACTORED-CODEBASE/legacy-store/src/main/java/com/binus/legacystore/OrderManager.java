@@ -50,6 +50,12 @@ public class OrderManager {
             return null;
         }
 
+        int points = request.pointsToRedeem();
+        if (points < 0 || points > customer.getLoyaltyPoints() || points > Math.floor(order.subtotal / 20000) * 100) {
+            restoreItems(order);
+            return null;
+        }
+        order.pointsRedeemed = points;
         calculateTotals(order, customer, weight);
         if (!payments.accepts(order.paymentType, order.total)) {
             restoreItems(order);

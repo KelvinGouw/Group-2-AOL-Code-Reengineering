@@ -12,6 +12,7 @@ public class Order {
 
     private final List<OrderItem> items = new ArrayList<>();
 
+    int pointsRedeemed;
     public double subtotal;
     public double discount;
     public double shipping;
