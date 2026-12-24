@@ -10,7 +10,7 @@ public class Product {
     public double weight;
 
     public int categoryCode;
-    public int stockQuantity;
+    private int stockQuantity;
 
     public String supplierName;
     public String supplierContact;
@@ -53,5 +53,21 @@ public class Product {
         if (categoryCode == 3) return "Clothing";
         if (categoryCode == 4) return "Food";
         return "Other";
+    }
+
+    public int getStockQuantity() {
+        return stockQuantity;
+    }
+
+    boolean hasStock(int quantity) {
+        return stockQuantity >= quantity;
+    }
+
+    void reduceStock(int quantity) {
+        stockQuantity -= quantity;
+    }
+
+    void restoreStock(int quantity) {
+        stockQuantity += quantity;
     }
 }

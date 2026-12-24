@@ -10,7 +10,7 @@ public class Order {
     public int customerId;
     public Date orderDate;
 
-    public List<OrderItem> items = new ArrayList<>();
+    private final List<OrderItem> items = new ArrayList<>();
 
     public double subtotal;
     public double discount;
@@ -38,5 +38,14 @@ public class Order {
     public Order() {
         this.orderDate = new Date();
         this.status = "PENDING";
+    }
+
+    public List<OrderItem> getItems() {
+        return List.copyOf(items);
+    }
+
+    void addItem(OrderItem item) {
+        items.add(item);
+        subtotal += item.subtotal;
     }
 }

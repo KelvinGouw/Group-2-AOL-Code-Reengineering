@@ -29,7 +29,7 @@ public class EmailService {
             body.append("Member Customer - Enjoy your 5% discount!\n");
         }
         body.append("\nItems:\n");
-        for (OrderItem item : order.items) {
+        for (OrderItem item : order.getItems()) {
             body.append("  - ").append(item.productName);
             body.append(" x ").append(item.quantity);
             body.append(" @ Rp ").append(item.unitPrice);

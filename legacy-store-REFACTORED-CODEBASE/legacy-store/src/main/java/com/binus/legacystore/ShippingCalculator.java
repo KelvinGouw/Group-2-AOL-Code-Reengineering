@@ -22,7 +22,7 @@ public class ShippingCalculator {
 
     public double calculateShippingForOrder(Order order, java.util.List<Product> productCatalog) {
         double totalWeight = 0;
-        for (OrderItem item : order.items) {
+        for (OrderItem item : order.getItems()) {
             for (Product p : productCatalog) {
                 if (p.productId == item.productId) {
                     totalWeight += p.weight * item.quantity;

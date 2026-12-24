@@ -43,7 +43,7 @@ public class Invoice {
         sb.append("\n");
         sb.append(String.format("%-30s %5s %12s %12s\n", "Item", "Qty", "Unit Price", "Subtotal"));
         sb.append("----------------------------------------------------\n");
-        for (OrderItem item : order.items) {
+        for (OrderItem item : order.getItems()) {
             String name = item.productName;
             if (name.length() > 28) {
                 name = name.substring(0, 28);
@@ -92,7 +92,7 @@ public class Invoice {
         sb.append("Date: ").append(order.orderDate).append("\n");
         sb.append("Customer: ").append(customer.name).append("\n");
         sb.append("----------------------------------------------------\n");
-        for (OrderItem item : order.items) {
+        for (OrderItem item : order.getItems()) {
             sb.append(item.productName)
               .append(" x").append(item.quantity)
               .append(" = Rp ").append(item.subtotal).append("\n");

@@ -17,7 +17,7 @@ public class Customer {
 
     public int customerType;
 
-    public double totalSpent;
+    private double totalSpent;
     public int yearJoined;
     public boolean isActive;
 
@@ -27,7 +27,7 @@ public class Customer {
     public String taxId;
     public String contactPerson;
 
-    public List<Integer> orderHistory = new ArrayList<>();
+    private final List<Integer> orderHistory = new ArrayList<>();
 
     public Customer() {
     }
@@ -47,5 +47,22 @@ public class Customer {
         if (customerType == 3) return "VIP";
         if (customerType == 4) return "CORPORATE";
         return "UNKNOWN";
+    }
+
+    public double getTotalSpent() {
+        return totalSpent;
+    }
+
+    public List<Integer> getOrderHistory() {
+        return List.copyOf(orderHistory);
+    }
+
+    void recordOrder(Order order) {
+        totalSpent += order.total;
+        orderHistory.add(order.orderId);
+    }
+
+    void reverseOrder(Order order) {
+        totalSpent -= order.total;
     }
 }

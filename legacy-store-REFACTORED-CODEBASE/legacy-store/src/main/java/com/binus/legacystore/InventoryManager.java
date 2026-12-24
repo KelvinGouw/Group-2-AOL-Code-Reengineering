@@ -4,7 +4,7 @@ import java.util.List;
 
 public class InventoryManager {
 
-    private List<Product> products;
+    private final List<Product> products;
 
     public InventoryManager(List<Product> products) {
         this.products = products;
@@ -19,30 +19,30 @@ public class InventoryManager {
 
     public boolean isInStock(int productId, int quantity) {
         Product p = findById(productId);
-        return p != null && p.stockQuantity >= quantity;
+        return p != null && p.hasStock(quantity);
     }
 
     public void reduceStock(int productId, int quantity) {
         Product p = findById(productId);
         if (p != null) {
-            p.stockQuantity = p.stockQuantity - quantity;
+            p.reduceStock(quantity);
         }
     }
 
     public void restoreStock(int productId, int quantity) {
         Product p = findById(productId);
         if (p != null) {
-            p.stockQuantity = p.stockQuantity + quantity;
+            p.restoreStock(quantity);
         }
     }
 
     public int getStockLevel(int productId) {
         Product p = findById(productId);
         if (p == null) return 0;
-        return p.stockQuantity;
+        return p.getStockQuantity();
     }
 
     public List<Product> getAllProducts() {
-        return products;
+        return List.copyOf(products);
     }
 }

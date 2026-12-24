@@ -31,9 +31,9 @@ class CheckoutTest {
         assertEquals(15_000, order.shipping);
         assertEquals(203_700, order.total);
         assertEquals("PAID", order.status);
-        assertEquals(order.total, member.totalSpent);
-        assertEquals(order.orderId, member.orderHistory.get(0));
-        assertEquals(2, book.stockQuantity);
+        assertEquals(order.total, member.getTotalSpent());
+        assertEquals(order.orderId, member.getOrderHistory().get(0));
+        assertEquals(2, book.getStockQuantity());
     }
 
     @Test
@@ -42,11 +42,11 @@ class CheckoutTest {
         unavailable.isAvailable = false;
         store.addProduct(unavailable);
         Order order = store.createOrder(1, Map.of(10, 2, 11, 1, 99, 3), "CASH", "PICKUP", null, false, null);
-        assertEquals(1, order.items.size());
-        assertEquals(1, book.stockQuantity);
+        assertEquals(1, order.getItems().size());
+        assertEquals(1, book.getStockQuantity());
         assertTrue(store.cancelOrder(order.orderId));
-        assertEquals(3, book.stockQuantity);
-        assertEquals(0, member.totalSpent);
+        assertEquals(3, book.getStockQuantity());
+        assertEquals(0, member.getTotalSpent());
         assertEquals(0, store.getCustomerTotalSpent(1));
     }
 
@@ -57,15 +57,15 @@ class CheckoutTest {
         member.isActive = false;
         assertNull(buy("CASH", "PICKUP", null));
         assertTrue(store.getAllOrders().isEmpty());
-        assertEquals(3, book.stockQuantity);
+        assertEquals(3, book.getStockQuantity());
     }
 
     @Test
     void declinedPaymentRestoresStock() {
         store.addProduct(new Product(12, "Expensive", 30_000_000, 1));
         assertNull(store.createOrder(1, Map.of(12, 1), "E_WALLET", "PICKUP", null, false, null));
-        assertEquals(100, store.findProduct(12).stockQuantity);
-        assertTrue(member.orderHistory.isEmpty());
+        assertEquals(100, store.findProduct(12).getStockQuantity());
+        assertTrue(member.getOrderHistory().isEmpty());
     }
 
     @Test
@@ -93,6 +93,6 @@ class CheckoutTest {
     @Test
     void unknownPaymentDoesNotConsumeStock() {
         assertNull(buy("UNKNOWN", "PICKUP", null));
-        assertEquals(3, book.stockQuantity);
+        assertEquals(3, book.getStockQuantity());
     }
 }

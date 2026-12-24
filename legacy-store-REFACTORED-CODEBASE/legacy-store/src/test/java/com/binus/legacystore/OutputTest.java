@@ -19,7 +19,7 @@ class OutputTest {
         order.orderDate = new Date(0);
         order.isGift = true;
         order.giftMessage = "Happy birthday";
-        order.items.add(new OrderItem(1, "Bag", 1, 100));
+        order.addItem(new OrderItem(1, "Bag", 1, 100));
         order.subtotal = 100;
         order.discount = 8;
         order.tax = 10.12;

@@ -6,9 +6,9 @@ import java.util.Map;
 
 public class OrderManager {
 
-    public List<Order> orders = new ArrayList<>();
-    public List<Customer> customers = new ArrayList<>();
-    public List<Product> products = new ArrayList<>();
+    private final List<Order> orders = new ArrayList<>();
+    private final List<Customer> customers = new ArrayList<>();
+    private final List<Product> products = new ArrayList<>();
 
     private int nextOrderId = 1001;
 
@@ -47,7 +47,7 @@ public class OrderManager {
         order.giftMessage = giftMessage;
 
         double weight = reserveItems(order, productQuantities);
-        if (order.items.isEmpty()) {
+        if (order.getItems().isEmpty()) {
             logger.log("ERROR: No valid items in order");
             return null;
         }
@@ -71,21 +71,20 @@ public class OrderManager {
                 logger.log("Product not found: " + entry.getKey());
             } else if (!product.isAvailable) {
                 logger.log("Product not available: " + product.name);
-            } else if (product.stockQuantity < quantity) {
+            } else if (!product.hasStock(quantity)) {
                 logger.log("Insufficient stock for: " + product.name);
             } else {
                 OrderItem item = new OrderItem(product.productId, product.name, quantity, product.price);
-                order.items.add(item);
-                order.subtotal += item.subtotal;
+                order.addItem(item);
                 totalWeight += product.weight * quantity;
-                product.stockQuantity -= quantity;
+                product.reduceStock(quantity);
             }
         }
         return totalWeight;
     }
 
     private void restoreItems(Order order) {
-        for (OrderItem item : order.items) {
+        for (OrderItem item : order.getItems()) {
             inventory.restoreStock(item.productId, item.quantity);
         }
     }
@@ -100,8 +99,7 @@ public class OrderManager {
 
     private void completeOrder(Order order, Customer customer) {
         order.status = "PAID";
-        customer.totalSpent += order.total;
-        customer.orderHistory.add(order.orderId);
+        customer.recordOrder(order);
         orders.add(order);
         emailService.sendOrderConfirmation(customer, order);
         logger.log("Order created: " + order.orderId + " for " + customer.name);
@@ -147,7 +145,7 @@ public class OrderManager {
         restoreItems(order);
         Customer c = findCustomer(order.customerId);
         if (c != null) {
-            c.totalSpent -= order.total;
+            c.reverseOrder(order);
         }
 
         order.status = "CANCELLED";
@@ -173,15 +171,15 @@ public class OrderManager {
     }
 
     public List<Order> getAllOrders() {
-        return orders;
+        return List.copyOf(orders);
     }
 
     public List<Customer> getAllCustomers() {
-        return customers;
+        return List.copyOf(customers);
     }
 
     public List<Product> getAllProducts() {
-        return products;
+        return List.copyOf(products);
     }
 
     public double getCustomerTotalSpent(int customerId) {
